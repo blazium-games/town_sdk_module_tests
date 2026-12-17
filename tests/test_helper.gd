@@ -2,9 +2,13 @@ extends Node
 class_name TestHelper
 
 var server_pid: int = -1
-var privkey_path: String = OS.get_environment("TOWN_SDK_PRIVKEY_PATH") if not OS.get_environment("TOWN_SDK_PRIVKEY_PATH").is_empty() else "d:/ai_platforms/engine_modules/town_server/config/privkey.pem"
-var turnbattle_exe: String = OS.get_environment("TOWN_SDK_TURNBATTLE_EXE") if not OS.get_environment("TOWN_SDK_TURNBATTLE_EXE").is_empty() else "d:/ai_platforms/engine_modules/town_server/build/windows/bin/turnbattle.exe"
-var server_workdir: String = OS.get_environment("TOWN_SDK_SERVER_DIR") if not OS.get_environment("TOWN_SDK_SERVER_DIR").is_empty() else "d:/ai_platforms/engine_modules/town_server"
+var privkey_path: String = OS.get_environment("TOWN_SDK_PRIVKEY_PATH")
+var turnbattle_exe: String = OS.get_environment("TOWN_SDK_TURNBATTLE_EXE")
+var server_workdir: String = OS.get_environment("TOWN_SDK_SERVER_DIR")
+
+static func has_server_binary() -> bool:
+	var exe := OS.get_environment("TOWN_SDK_TURNBATTLE_EXE")
+	return not exe.is_empty() and FileAccess.file_exists(exe)
 var crypto_key: CryptoKey = null
 
 func start_server() -> bool:

@@ -7,7 +7,7 @@ var got_move: bool = false
 var current_snapshot: Dictionary = {}
 
 func _before_all() -> void:
-    if not FileAccess.file_exists("d:/ai_platforms/engine_modules/town_server/build/windows/bin/turnbattle.exe"):
+    if not (not OS.get_environment("TOWN_SDK_TURNBATTLE_EXE").is_empty() and FileAccess.file_exists(OS.get_environment("TOWN_SDK_TURNBATTLE_EXE"))):
         return
     var HelperClass = preload("res://tests/test_helper.gd")
     helper = HelperClass.new()
